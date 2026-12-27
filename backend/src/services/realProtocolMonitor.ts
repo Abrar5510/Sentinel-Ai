@@ -18,7 +18,7 @@ export class RealProtocolMonitor {
     }
     
     // Call ML service
-    const response = await axios.post('http://localhost:8000/predict', {
+    const response = await axios.post(`${process.env.ML_SERVICE_URL || 'http://localhost:8000'}/predict`, {
       signals: {
         tvl: tvlData?.tvl || 0,
         tvlChange24h: tvlData?.tvlChange24h || 0,

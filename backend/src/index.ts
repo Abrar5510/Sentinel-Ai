@@ -1,10 +1,9 @@
+// Must be first: services read process.env when they are imported
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import { realDataRouter } from './routes/realData';
 import { initializeDatabase } from './db/init';
-
-dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;

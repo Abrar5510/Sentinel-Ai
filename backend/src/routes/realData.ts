@@ -32,6 +32,9 @@ realDataRouter.get('/protocol/:slug/health', async (req, res) => {
 realDataRouter.post('/onboard', async (req, res) => {
   try {
     const { email } = req.body;
+    if (typeof email !== 'string' || !email.includes('@')) {
+      return res.status(400).json({ error: 'A valid email is required' });
+    }
     
     const userResult = await db.query(
       'INSERT INTO users (email) VALUES ($1) RETURNING id',
