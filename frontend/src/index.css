@@ -1,3 +1,28 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  --page: 250 250 248;
+  --ink: 26 26 23;
+  --muted: 92 92 84;
+  --line: 208 208 200;
+  --signal: 245 196 0;
+  --alert: 168 36 20;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: 22 22 20;
+    --ink: 240 240 234;
+    --muted: 166 166 156;
+    --line: 62 62 56;
+    --alert: 255 150 130;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid rgb(var(--ink));
+  outline-offset: 2px;
+}
